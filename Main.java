@@ -65,14 +65,27 @@ public class Main {
     // Step 3c: Run and test it
     public static void main(String[] args) throws IOException {
         List<String> dictionary = loadDictionary("words.txt");
-        String userInput = "aple"; // Intentional typo
+        String userInput = "aple";
+        int maxDist = 2;
 
-        long startTime = System.nanoTime();
-        List<String> results = getSuggestionsNaive(userInput, dictionary, 2);
-        long endTime = System.nanoTime();
+        // 1. Naive Scan
+        long startNaive = System.nanoTime();
+        List<String> naiveResults = getSuggestionsNaive(userInput, dictionary, maxDist);
+        long endNaive = System.nanoTime();
+
+        // 2. Build BK-Tree (done once at startup)
+        BKTree tree = new BKTree();
+        for (String word : dictionary) {
+            tree.insert(word);
+        }
+
+        // 3. Search BK-Tree
+        long startTree = System.nanoTime();
+        List<String> treeResults = tree.search(userInput, maxDist);
+        long endTree = System.nanoTime();
 
         System.out.println("Input: " + userInput);
-        System.out.println("Suggestions: " + results);
-        System.out.println("Time taken: " + (endTime - startTime) + " ns");
+        System.out.println("Naive Suggestions:   " + naiveResults + " | Time: " + (endNaive - startNaive) + " ns");
+        System.out.println("BK-Tree Suggestions: " + treeResults  + " | Time: " + (endTree - startTree) + " ns");
     }
 } 
