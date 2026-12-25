@@ -109,5 +109,20 @@ public class Main {
         System.out.printf("%nTotal Naive time:   %.2f ms%n", totalNaiveNs / 1_000_000.0);
         System.out.printf("Total BK-Tree time: %.2f ms%n", totalTreeNs / 1_000_000.0);
         System.out.printf("Average Speedup:    %.2fx faster%n", speedup);
+        // Interactive testing loop
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        while (true) {
+            System.out.print("\nType a word to check (or 'exit' to quit): ");
+            String input = sc.nextLine().trim();
+            if (input.equalsIgnoreCase("exit")) {
+                break;
+            }
+            if (input.isEmpty()) {
+                continue;
+            }
+            List<String> suggestions = tree.search(input, maxDist);
+            System.out.println("Suggestions: " + suggestions.subList(0, Math.min(5, suggestions.size())));
+        }
+        sc.close();
     }
 } 
