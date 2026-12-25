@@ -63,29 +63,51 @@ public class Main {
     }
 
     // Step 3c: Run and test it
-    public static void main(String[] args) throws IOException {
+   public static void main(String[] args) throws IOException {
         List<String> dictionary = loadDictionary("words.txt");
-        String userInput = "aple";
-        int maxDist = 2;
+        System.out.println("Loaded dictionary with " + dictionary.size() + " words.\n");
 
-        // 1. Naive Scan
-        long startNaive = System.nanoTime();
-        List<String> naiveResults = getSuggestionsNaive(userInput, dictionary, maxDist);
-        long endNaive = System.nanoTime();
-
-        // 2. Build BK-Tree (done once at startup)
+        // 1. Build BK-Tree once at startup
+        long buildStart = System.nanoTime();
         BKTree tree = new BKTree();
         for (String word : dictionary) {
             tree.insert(word);
         }
+        long buildEnd = System.nanoTime();
+        System.out.printf("BK-Tree build time: %.2f ms%n%n", (buildEnd - buildStart) / 1_000_000.0);
 
-        // 3. Search BK-Tree
-        long startTree = System.nanoTime();
-        List<String> treeResults = tree.search(userInput, maxDist);
-        long endTree = System.nanoTime();
+        // 2. Test queries (realistic typos)
+        String[] testWords = {"aple", "recieve", "langauge", "programing", "compter"};
+        int maxDist = 2;
 
-        System.out.println("Input: " + userInput);
-        System.out.println("Naive Suggestions:   " + naiveResults + " | Time: " + (endNaive - startNaive) + " ns");
-        System.out.println("BK-Tree Suggestions: " + treeResults  + " | Time: " + (endTree - startTree) + " ns");
+        // Warmup (so JVM JIT doesn't skew the first measurement)
+        getSuggestionsNaive("test", dictionary, maxDist);
+        tree.search("test", maxDist);
+
+        long totalNaiveNs = 0;
+        long totalTreeNs = 0;
+
+        for (String query : testWords) {
+            long startNaive = System.nanoTime();
+            List<String> naiveResults = getSuggestionsNaive(query, dictionary, maxDist);
+            long naiveTime = System.nanoTime() - startNaive;
+            totalNaiveNs += naiveTime;
+
+            long startTree = System.nanoTime();
+            List<String> treeResults = tree.search(query, maxDist);
+            long treeTime = System.nanoTime() - startTree;
+            totalTreeNs += treeTime;
+
+            System.out.println("Query: \"" + query + "\"");
+            System.out.printf("  Naive:   %.2f ms | %d matches%n", naiveTime / 1_000_000.0, naiveResults.size());
+            System.out.printf("  BK-Tree: %.2f ms | Top suggestions: %s%n",
+                    treeTime / 1_000_000.0,
+                    treeResults.subList(0, Math.min(5, treeResults.size())));
+        }
+
+        double speedup = (double) totalNaiveNs / totalTreeNs;
+        System.out.printf("%nTotal Naive time:   %.2f ms%n", totalNaiveNs / 1_000_000.0);
+        System.out.printf("Total BK-Tree time: %.2f ms%n", totalTreeNs / 1_000_000.0);
+        System.out.printf("Average Speedup:    %.2fx faster%n", speedup);
     }
 } 
