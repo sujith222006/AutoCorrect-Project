@@ -48,10 +48,10 @@ public class Server {
 
     private static void loadProducts() {
         products.add(new Product(1, "Vega Bolt Black Helmet", "Riding Gear", 1999,
-                "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400&q=80",
-                new String[]{"helmet", "riding", "black", "bike", "gear", "vega", "safety"}));
-        products.add(new Product(2, "Rynox Tornado Pro Gloves", "Riding Gear", 3250,
                 "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=400&q=80",
+                new String[]{"helmet", "vega", "riding", "black", "bike", "gear", "safety"}));
+        products.add(new Product(2, "Rynox Tornado Pro Gloves", "Riding Gear", 3250,
+                "https://images.unsplash.com/photo-1616422285623-13ff0162193c?w=400&q=80",
                 new String[]{"gloves", "riding", "black", "bike", "gear", "protection"}));
         products.add(new Product(3, "Dell Inspiron 15 Laptop", "Electronics", 54999,
                 "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80",
@@ -77,6 +77,129 @@ public class Server {
         products.add(new Product(10, "JBL Go 3 Bluetooth Speaker", "Audio", 2799,
                 "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80",
                 new String[]{"speaker", "bluetooth", "jbl", "audio", "portable", "music"}));
+        // --- MORE RIDING GEAR (IDs 11–13) ---
+        products.add(new Product(11, "Steelbird SBA-7 Full Face Helmet", "Riding Gear", 1649,
+    "https://images.unsplash.com/photo-1622185135505-2d795003994a?w=400&q=80",
+    new String[]{"helmet", "steelbird", "riding", "bike", "black", "gear"}));
+
+products.add(new Product(12, "Studds Thunder D5 Graphic Helmet", "Riding Gear", 1895,
+    "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=400&q=80",
+    new String[]{"helmet", "studds", "riding", "bike", "safety", "gear"}));
+
+products.add(new Product(13, "Bobo Waterproof Bike Phone Mount", "Riding Gear", 1199,
+    "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=400&q=80",
+    new String[]{"mount", "phone", "bike", "riding", "holder", "gear"}));
+
+// --- MORE LAPTOPS & ELECTRONICS (IDs 14–18) ---
+products.add(new Product(14, "HP Pavilion 15 Laptop (16GB/512GB)", "Electronics", 56990,
+    "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80",
+    new String[]{"laptop", "hp", "computer", "windows", "coding", "electronics"}));
+products.add(new Product(15, "Apple MacBook Air M2 Laptop", "Electronics", 89990,
+    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=80",
+    new String[]{"laptop", "apple", "macbook", "computer", "electronics"}));
+products.add(new Product(16, "Lenovo IdeaPad Gaming 3 Laptop", "Electronics", 64990,
+    "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&q=80",
+    new String[]{"laptop", "lenovo", "gaming", "computer", "electronics"}));
+products.add(new Product(17, "Samsung Galaxy S23 5G Phone", "Electronics", 54999,
+    "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80",
+    new String[]{"phone", "smartphone", "samsung", "mobile", "android", "electronics"}));
+products.add(new Product(18, "Apple iPhone 15 (128GB) Phone", "Electronics", 65999,
+    "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=80",
+    new String[]{"phone", "smartphone", "apple", "iphone", "mobile", "electronics"}));
+
+// --- MORE AUDIO & HEADPHONES (IDs 19–21) ---
+products.add(new Product(19, "boAt Rockerz 450 Bluetooth Headphones", "Audio", 1499,
+    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80",
+    new String[]{"headphones", "boat", "bluetooth", "audio", "wireless", "music"}));
+products.add(new Product(20, "OnePlus Buds 3 TWS Earbuds", "Audio", 4999,
+    "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80",
+    new String[]{"earbuds", "tws", "oneplus", "bluetooth", "audio", "music"}));
+products.add(new Product(21, "JBL Flip 6 Portable Speaker", "Audio", 9999,
+    "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80",
+    new String[]{"speaker", "jbl", "bluetooth", "portable", "audio", "music"}));
+
+// --- MORE WEARABLES & ACCESSORIES (IDs 22–25) ---
+products.add(new Product(22, "Samsung Galaxy Watch 6 Smartwatch", "Wearables", 21999,
+    "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",
+    new String[]{"watch", "smartwatch", "samsung", "wearable", "fitness", "tracker"}));
+products.add(new Product(23, "Fire-Boltt Ninja Call Pro Smartwatch", "Wearables", 1499,
+    "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80",
+    new String[]{"watch", "smartwatch", "calling", "wearable", "fitness", "black"}));
+products.add(new Product(24, "Redragon K552 Mechanical Keyboard", "Electronics", 2799,
+    "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80",
+    new String[]{"keyboard", "mechanical", "gaming", "usb", "typing", "electronics"}));
+products.add(new Product(25, "Logitech G102 Gaming Mouse", "Electronics", 1395,
+    "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80",
+    new String[]{"mouse", "logitech", "gaming", "wired", "computer", "electronics"}));
+    // --- MORE PHONES & TABLETS (IDs 26–29) ---
+products.add(new Product(26, "OnePlus Nord CE 4 5G Phone", "Electronics", 24999,
+    "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80",
+    new String[]{"phone", "smartphone", "oneplus", "mobile", "android", "5g", "electronics"}));
+products.add(new Product(27, "Realme Narzo 70 Pro 5G Phone", "Electronics", 18999,
+    "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=80",
+    new String[]{"phone", "smartphone", "realme", "mobile", "android", "5g", "electronics"}));
+products.add(new Product(28, "Google Pixel 8a Smartphone", "Electronics", 42999,
+    "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80",
+    new String[]{"phone", "smartphone", "google", "pixel", "mobile", "camera", "electronics"}));
+products.add(new Product(29, "Samsung Galaxy Tab A9+ Tablet", "Electronics", 19999,
+    "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=80",
+    new String[]{"tablet", "ipad", "samsung", "screen", "study", "electronics"}));
+
+// --- MORE AUDIO & SPEAKERS (IDs 30–33) ---
+products.add(new Product(30, "JBL Tune 760NC Headphones", "Audio", 5499,
+    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80",
+    new String[]{"headphones", "headset", "jbl", "bluetooth", "audio", "wireless", "music"}));
+products.add(new Product(31, "Apple AirPods Pro (2nd Gen)", "Audio", 24900,
+    "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80",
+    new String[]{"earbuds", "airpods", "apple", "tws", "bluetooth", "audio", "music"}));
+products.add(new Product(32, "Sony SRS-XB100 Bluetooth Speaker", "Audio", 4490,
+    "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80",
+    new String[]{"speaker", "sony", "bluetooth", "portable", "audio", "music"}));
+products.add(new Product(33, "boAt Airdopes 141 Earbuds", "Audio", 1299,
+    "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80",
+    new String[]{"earbuds", "boat", "tws", "bluetooth", "audio", "wireless", "music"}));
+
+// --- MORE LAPTOPS & COMPUTER ACCESSORIES (IDs 34–37) ---
+products.add(new Product(34, "ASUS VivoBook 15 OLED Laptop", "Electronics", 52990,
+    "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80",
+    new String[]{"laptop", "asus", "computer", "windows", "coding", "electronics"}));
+products.add(new Product(35, "SanDisk Extreme 1TB External SSD", "Electronics", 8499,
+    "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&q=80",
+    new String[]{"ssd", "storage", "sandisk", "hard", "drive", "backup", "computer"}));
+products.add(new Product(36, "Dell Wireless Keyboard & Mouse Combo", "Electronics", 1299,
+    "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80",
+    new String[]{"keyboard", "mouse", "dell", "wireless", "combo", "computer", "electronics"}));
+products.add(new Product(37, "Samsung 24 inch FHD Monitor", "Electronics", 9999,
+    "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&q=80",
+    new String[]{"monitor", "screen", "display", "samsung", "computer", "electronics"}));
+
+// --- MORE WEARABLES & KITCHEN (IDs 38–41) ---
+products.add(new Product(38, "Apple Watch SE (2nd Gen) Smartwatch", "Wearables", 24999,
+    "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80",
+    new String[]{"watch", "smartwatch", "apple", "wearable", "fitness", "tracker"}));
+products.add(new Product(39, "Amazfit Bip 5 Smartwatch", "Wearables", 5999,
+    "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",
+    new String[]{"watch", "smartwatch", "amazfit", "wearable", "fitness", "tracker"}));
+products.add(new Product(40, "Philips Electric Kettle 1.5L", "Kitchen", 1495,
+    "https://images.unsplash.com/photo-1594213114663-d94db9b17125?w=400&q=80",
+    new String[]{"kettle", "electric", "water", "boiler", "kitchen", "appliance"}));
+products.add(new Product(41, "Prestige Induction Cooktop", "Kitchen", 2499,
+    "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400&q=80",
+    new String[]{"induction", "stove", "cooktop", "kitchen", "cooking", "appliance"}));
+
+// --- EVERYDAY ESSENTIALS: BAGS, SHOES, CHARGERS & CAMERA (IDs 42–45) ---
+products.add(new Product(42, "Wildcraft 35L Laptop Backpack", "Riding Gear", 1499,
+    "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80",
+    new String[]{"bag", "backpack", "laptop", "travel", "college", "black"}));
+products.add(new Product(43, "Nike Revolution 7 Running Shoes", "Wearables", 3695,
+    "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",
+    new String[]{"shoes", "sneakers", "running", "nike", "gym", "footwear"}));
+products.add(new Product(44, "Anker 65W Fast USB-C Charger", "Electronics", 2999,
+    "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80",
+    new String[]{"charger", "adapter", "usb", "fast", "phone", "laptop", "electronics"}));
+products.add(new Product(45, "Canon EOS 1500D DSLR Camera", "Electronics", 39990,
+    "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&q=80",
+    new String[]{"camera", "dslr", "canon", "photo", "video", "electronics"}));
 
         // Index product tags into BK-Tree
         for (Product p : products) {
