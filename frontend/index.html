@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TechGear Store</title>
+  <!-- Link to our CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <h1>TechGear</h1>
+    <input type="text" id="searchBox" placeholder="Search products (try: hemet, lapto)...">
+    <button onclick="searchProducts()">Search</button>
+    <div class="cart">Cart: <span id="cartCount">0</span></div>
+  </header>
+
+  <!-- Algorithm Speed Comparison -->
+  <div class="speed-bar">
+    <span>BK-Tree Time: <b id="bkTime">0 ms</b></span>
+    <span>Naive Scan Time: <b id="naiveTime">0 ms</b></span>
+  </div>
+
+  <!-- "Did you mean" Banner (hidden until a typo is searched) -->
+  <div id="correctionBox" class="correction-box" style="display: none;">
+    Showing results for <b id="correctedWord"></b>
+    <div id="suggestionsList"></div>
+  </div>
+
+  <!-- Product Cards will be added here by JavaScript -->
+  <main class="container">
+    <div id="productList" class="product-grid"></div>
+  </main>
+
+  <!-- Link to our JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
