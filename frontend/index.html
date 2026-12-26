@@ -9,18 +9,61 @@
 <body>
 
   <!-- Top Navigation Bar -->
-  <header class="navbar">
-    <h1>TechGear</h1>
-    <input type="text" id="searchBox" placeholder="Search products (try: hemet, lapto)...">
-    <button onclick="searchProducts()">Search</button>
-    <div class="cart">Cart: <span id="cartCount">0</span></div>
-  </header>
+<header class="navbar">
+  <h1 onclick="goHome()" style="cursor: pointer;" title="Back to Home">TechGear</h1>
+  <input type="text" id="searchBox" placeholder="Search products (try: hemet, lapto)...">
+  <button onclick="searchProducts()">Search</button>
+  <div class="cart">Cart: <span id="cartCount">0</span></div>
+</header>
 
   <!-- Algorithm Speed Comparison -->
   <div class="speed-bar">
     <span>BK-Tree Time: <b id="bkTime">0 ms</b></span>
     <span>Naive Scan Time: <b id="naiveTime">0 ms</b></span>
   </div>
+  <!-- AutoCorrect Spotlight Panel -->
+<section class="autocorrect-panel">
+  <div class="ac-header">
+    <div>
+      <h2>BK-Tree AutoCorrect Engine</h2>
+      <p>Searching <b>370,122 dictionary words</b> using Levenshtein Edit Distance (max distance = 2)</p>
+    </div>
+    <div class="ac-badges">
+      <span class="badge">BK-Tree: <b id="bkTimePanel">0 ms</b></span>
+      <span class="badge naive">Naive Scan: <b id="naiveTimePanel">0 ms</b></span>
+      <span class="badge speedup" id="speedupBadge">Speedup: —</span>
+    </div>
+  </div>
+  <!-- Live Correction Readout -->
+<div class="ac-result-strip" id="acResultStrip">
+  <span>Input: <b id="acInputWord">—</b></span>
+  <span class="ac-arrow">→</span>
+  <span>Corrected: <b id="acCorrectedWord">—</b></span>
+  <span class="ac-status" id="acStatus">Type a word above to run BK-Tree vs. Naive Scan</span>
+</div>
+
+  <!-- Visual Speed Bar -->
+  <div class="bench-bars">
+    <div class="bar-row">
+      <span>BK-Tree</span>
+      <div class="bar-track"><div id="bkBar" class="bar-fill bk" style="width: 0%;"></div></div>
+    </div>
+    <div class="bar-row">
+      <span>Naive Scan</span>
+      <div class="bar-track"><div id="naiveBar" class="bar-fill naive" style="width: 0%;"></div></div>
+    </div>
+  </div>
+
+
+</section>
+  <div class="category-bar">
+  <button class="cat-btn active" onclick="filterByCategory('All', this)">All</button>
+  <button class="cat-btn" onclick="filterByCategory('Riding Gear', this)">Riding Gear</button>
+  <button class="cat-btn" onclick="filterByCategory('Electronics', this)">Electronics</button>
+  <button class="cat-btn" onclick="filterByCategory('Audio', this)">Audio</button>
+  <button class="cat-btn" onclick="filterByCategory('Wearables', this)">Wearables</button>
+  <button class="cat-btn" onclick="filterByCategory('Kitchen', this)">Kitchen</button>
+</div>
 
   <!-- "Did you mean" Banner (hidden until a typo is searched) -->
   <div id="correctionBox" class="correction-box" style="display: none;">
