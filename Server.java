@@ -37,8 +37,9 @@ public class Server {
         loadProducts();
         loadDictionary("words.txt");
 
-        int port = 8080;
-        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
+        String portEnv = System.getenv("PORT");
+        int port = (portEnv != null) ? Integer.parseInt(portEnv) : 8080;
+        HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
         server.createContext("/api/search", Server::handleSearch);
         server.createContext("/api/products", Server::handleAllProducts);
         server.setExecutor(null);
