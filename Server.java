@@ -41,6 +41,7 @@ public class Server {
         int port = (portEnv != null) ? Integer.parseInt(portEnv) : 8080;
         HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
         server.createContext("/api/search", Server::handleSearch);
+        server.createContext("/", Server::handleStatic);
         server.createContext("/api/products", Server::handleAllProducts);
         server.setExecutor(null);
         server.start();
@@ -364,5 +365,31 @@ products.add(new Product(45, "Canon EOS 1500D DSLR Camera", "Electronics", 39990
 
     private static String escape(String s) {
         return s.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+    private static void handleStatic(HttpExchange exchange) throws IOException {
+        String path = exchange.getRequestURI().getPath();
+        if (path.equals("/") || path.isEmpty()) {
+            path = "/index.html";
+        }
+
+        File file = new File("frontend" + path);
+        if (!file.exists() || file.isDirectory()) {
+            String msg = "404 Not Found";
+            exchange.sendResponseHeaders(404, msg.length());
+            exchange.getResponseBody().write(msg.getBytes());
+            exchange.getResponseBody().close();
+            return;
+        }
+
+        String contentType = "text/plain";
+        if (path.endsWith(".html")) contentType = "text/html";
+        else if (path.endsWith(".css")) contentType = "text/css";
+        else if (path.endsWith(".js")) contentType = "application/javascript";
+
+        byte[] bytes = Files.readAllBytes(file.toPath());
+        exchange.getResponseHeaders().set("Content-Type", contentType);
+        exchange.sendResponseHeaders(200, bytes.length);
+        exchange.getResponseBody().write(bytes);
+        exchange.getResponseBody().close();
     }
 }
