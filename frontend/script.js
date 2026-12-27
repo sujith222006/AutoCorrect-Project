@@ -180,3 +180,10 @@ document.getElementById("searchBox").addEventListener("keydown", function(event)
     searchProducts();
   }
 });
+// Trigger search when pressing Enter inside the search box
+document.getElementById("searchBox").addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        searchProducts();
+    }
+});
