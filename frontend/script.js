@@ -1,5 +1,5 @@
 // Base URL where our Java Server is running
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 let cartCount = 0;
 
 // 1. Load all products when the page first opens
@@ -118,7 +118,7 @@ async function filterByCategory(category, btn) {
   if (suggestionBox) suggestionBox.style.display = "none";
 
   try {
-    const res = await fetch("http://localhost:8080/api/products");
+    const res = await fetch("/api/products");
     const data = await res.json();
 
     // Handle both [...] and { products: [...] } formats
