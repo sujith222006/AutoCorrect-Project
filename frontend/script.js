@@ -19,7 +19,10 @@ function searchProducts() {
     loadAllProducts();
     return;
   }
-
+// Add at the top of searchProducts() right after checking if query === ""
+const statusText = document.getElementById("correctedWord");
+document.getElementById("correctionBox").style.display = "block";
+statusText.textContent = "Searching 370,122 words...";
   // Send the typo/query to Java Server.java
   fetch(API_URL + "/api/search?q=" + encodeURIComponent(query) + "&dist=3")
     .then(response => response.json())
